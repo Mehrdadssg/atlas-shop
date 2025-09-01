@@ -1,0 +1,14 @@
+﻿name: CI
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show tree
+        run: ls -la
+      - name: Health check
+        run: echo "Bootstrap pipeline is green ✅"
